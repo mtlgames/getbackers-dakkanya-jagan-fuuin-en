@@ -9,7 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Warp:     `python -X utf8 tools/debug/warp.py SCENE [--rom build/getbackers_en.gba] [--sheet]` (SCENE = name in tools/debug/scenes.json, or `script:<orig offset>` = play any PAC3 script from a cold boot in place of the Act 1 intro; `newgame`, `title`). Never ask the user to play to a scene.
 - Text:     `tools/extract.py` (never clobbers en), `tools/batches.py split|check|merge`, `tools/fit.py`
 - Release:  `python -X utf8 build.py release` (gate + BPS + zip; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/GetBackers Dakkanya - Jagan Fuuin! (Japan).gba` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE 2.2.1, github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Windows.zip + Firmware/gba_bios.bin via fetch_emu.py gba-bios; gitignored). Savestates: `work/states/`.
